@@ -8,6 +8,16 @@ When it comes to software engineering, production is a dangerous place for your 
 
 All patterns are implemented with Typescript, using NodeJS and a thin layer of Express. Some sample projects for the patterns were forked from our public [nodejs-ts-express-template](https://github.com/unicornlauncher/nodejs-ts-express-template), which already implements some of the patterns being discussed, which is the case for the Handshaking Pattern, for instance. Unit tests were implemented using `jest` and the continuous integration pipeline is implemented using GitHub Actions.
 
+## Running the examples locally
+
+Each pattern lives in its own repository and is linked here as a git submodule. To get all of them at once, clone this repository with:
+
+```bash
+git clone --recurse-submodules https://github.com/kaiosilveira/stability-patterns.git
+```
+
+Each pattern's directory is a standalone NodeJS project: install its dependencies and check its `package.json` for the available scripts.
+
 ## Roadmap
 
 The roadmap for this project is publicly visible in the [Stability Patterns Roadmap](https://github.com/users/kaiosilveira/projects/4/views/1) project. Check it out if you're curious about what will be implemented in the near future and my ideas of examples.
