@@ -1,4 +1,4 @@
-🚧 **This repository is a work in progress and is being constantly updated. Check out the [#Roadmap](#roadmap) section below for details on what's planned for the near future** 🚧
+**Status:** 5 of the 12 stability patterns from "Release it!" are implemented, [Steady State](https://github.com/kaiosilveira/nodejs-steady-state) is in progress and the remaining ones are planned. Check out the [#Roadmap](#roadmap) section below for details on what comes next.
 
 # Stability Patterns
 
@@ -13,6 +13,21 @@ All patterns are implemented with Typescript, using NodeJS and a thin layer of E
 The roadmap for this project is publicly visible in the [Stability Patterns Roadmap](https://github.com/users/kaiosilveira/projects/4/views/1) project. Check it out if you're curious about what will be implemented in the near future and my ideas of examples.
 
 ## The stability patterns catalog
+
+| Pattern               | Failure it handles                                                            | Evidence                                    | Status      | Repo                                                                             |
+| --------------------- | ----------------------------------------------------------------------------- | ------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
+| Timeouts              | Calls that hang indefinitely waiting for a response that might never come     | Unit tests                                  | Implemented | [nodejs-timeouts](https://github.com/kaiosilveira/nodejs-timeouts)               |
+| Circuit Breaker       | Repeated calls to a dependency that is already failing                        | Unit tests, load test walkthrough in README | Implemented | [nodejs-circuit-breaker](https://github.com/kaiosilveira/nodejs-circuit-breaker) |
+| Bulkheads             | A failure in one part of the system exhausting resources shared by others     | -                                           | Planned     | -                                                                                |
+| Steady State          | Resources (logs, data, caches) growing until someone has to step in           | Unit tests                                  | In progress | [nodejs-steady-state](https://github.com/kaiosilveira/nodejs-steady-state)       |
+| Fail Fast             | Expensive work being done for requests that are going to fail anyway          | Unit tests, sample requests in README       | Implemented | [nodejs-fail-fast](https://github.com/kaiosilveira/nodejs-fail-fast)             |
+| Let It Crash          | Components left running in an unknown or corrupted state                      | Unit tests, load test logs in README        | Implemented | [nodejs-let-it-crash](https://github.com/kaiosilveira/nodejs-let-it-crash)       |
+| Handshaking           | Requests being sent to a server that is not ready to handle them              | Unit tests                                  | Implemented | [nodejs-handshaking](https://github.com/kaiosilveira/nodejs-handshaking)         |
+| Test Harnesses        | Remote systems misbehaving in ways that regular integration tests can't mimic | -                                           | Planned     | -                                                                                |
+| Decoupling Middleware | Tightly coupled systems propagating failures to each other                    | -                                           | Planned     | -                                                                                |
+| Shed Load             | More incoming demand than the system has capacity to serve                    | -                                           | Planned     | -                                                                                |
+| Create Back Pressure  | Unbounded queues building up behind a slow consumer                           | -                                           | Planned     | -                                                                                |
+| Governor              | Automation making harmful changes faster than humans can react                | -                                           | Planned     | -                                                                                |
 
 [Circuit breaker](https://github.com/kaiosilveira/nodejs-circuit-breaker): A circuit breaker in software engineering mimics the original mechanism used in electric engineering to protect circuits from burning down completely in case of failure. Circuit breaker protects your application of performing calls that would probably fail anyway by not executing them in the first place. It contains three states:
 
